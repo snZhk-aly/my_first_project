@@ -1,0 +1,63 @@
+### 1. Получить все книги
+GET http://localhost:3000/api/books
+
+### 2. Получить книги с фильтрацией и пагинацией
+GET http://localhost:3000/api/books?author=Иван&page=1&limit=10
+
+### 3. Получить книгу по ID
+GET http://localhost:3000/api/books/1
+
+### 4. Создать новую книгу
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Чистый код",
+  "author": "Роберт Мартин",
+  "year": 2008,
+  "isbn": "987-654-321",
+  "genre": "Программирование"
+}
+
+### 5. Создать книгу без обязательных полей (ошибка 400)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "year": 2023
+}
+
+### 6. Создать книгу с дублирующимся ISBN (ошибка 409)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Дубликат",
+  "author": "Автор",
+  "isbn": "123-456-789"
+}
+
+### 7. Полное обновление книги (PUT)
+PUT http://localhost:3000/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Обновленное название",
+  "author": "Новый автор",
+  "year": 2024,
+  "genre": "Фантастика"
+}
+
+### 8. Частичное обновление книги (PATCH)
+PATCH http://localhost:3000/api/books/1
+Content-Type: application/json
+
+{
+  "available": false
+}
+
+### 9. Удалить книгу
+DELETE http://localhost:3000/api/books/1
+
+### 10. Запрос к несуществующему маршруту (404)
+GET http://localhost:3000/api/unknown
