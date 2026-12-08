@@ -1,0 +1,44 @@
+### 1. Получить все книги (с пагинацией)
+GET http://localhost:3000/api/books?page=1&limit=10
+
+### 2. Получить книгу по ID
+GET http://localhost:3000/api/books/3
+
+### 3. Создать новую книгу
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Чистый код",
+  "author_id": 1,
+  "category_id": 1,
+  "isbn": "987-654-321",
+  "year": 2008
+}
+
+### 4. Обновить книгу
+PUT http://localhost:3000/api/books/3
+Content-Type: application/json
+
+{
+  "title": "Обновленное название",
+  "year": 2024
+}
+
+### 5. Удалить книгу
+DELETE http://localhost:3000/api/books/3
+
+### 6. Получить всех авторов
+GET http://localhost:3000/api/authors
+
+### 7. Получить книги конкретного автора
+GET http://localhost:3000/api/authors/1/books
+
+### 8. Создать нового автора
+POST http://localhost:3000/api/authors
+Content-Type: application/json
+
+{
+  "name": "Новый Автор",
+  "bio": "Биография нового автора"
+}
