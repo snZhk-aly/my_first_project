@@ -1,0 +1,59 @@
+### 1. Главная
+GET http://localhost:3000/
+
+### 2. Health check
+GET http://localhost:3000/health
+
+### 3. Все пользователи
+GET http://localhost:3000/api/users
+
+### 4. Фильтр по роли
+GET http://localhost:3000/api/users?role=admin
+
+### 5. Поиск по имени
+GET http://localhost:3000/api/users?search=Иван
+
+### 6. Один пользователь
+GET http://localhost:3000/api/users/1
+
+### 7. Создать пользователя
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "Алексей Смирнов",
+  "email": "alexey@example.com",
+  "role": "user"
+}
+
+### 8. Обновить пользователя
+PUT http://localhost:3000/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов (обновлен)",
+  "role": "admin"
+}
+
+### 9. Удалить пользователя
+DELETE http://localhost:3000/api/users/1
+
+### 10. Все товары
+GET http://localhost:3000/api/products
+
+### 11. Фильтр товаров
+GET http://localhost:3000/api/products?category=electronics&inStock=true
+
+### 12. Диапазон цен
+GET http://localhost:3000/api/products?minPrice=1000&maxPrice=50000
+
+### 13. Создать товар
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "Планшет",
+  "price": 25000,
+  "category": "electronics",
+  "inStock": true
+}
